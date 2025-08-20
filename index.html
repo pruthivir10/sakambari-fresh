@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fresh Items</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <div class="left brand">
+      <img class="brand-mark" src="assets/logo.svg" alt="Fresh Items logo" />
+      <span class="brand-logo">Fresh Items</span>
+    </div>
+    <div class="center">
+      <input class="search" placeholder="Search" />
+    </div>
+    <div class="right">
+      <button class="icon-btn" aria-label="Account">👤</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Healthy Veg Juices<br><small>(6 AM to 10 AM)</small></h1>
+        <p>Get healthy with fresh, cold-pressed juices every morning.</p>
+        <button class="primary">Order Now</button>
+      </div>
+      <img class="hero-img" alt="Green juice" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80&auto=format&fit=crop" />
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Explore by Categories</h2>
+        <button class="link" id="viewAllCats">View All →</button>
+      </div>
+      <div class="categories" id="categories"></div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="section">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="best">Best Sellers</button>
+        <button class="tab" data-tab="featured">Featured</button>
+        <button class="tab" data-tab="deal">Deal of the Day</button>
+        <button class="tab" data-tab="all">All Products</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Orders -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Orders</h2>
+        <div class="orders-controls">
+          <label>Sort by:
+            <select id="orderSort">
+              <option value="amount_desc">Amount (High → Low)</option>
+              <option value="amount_asc">Amount (Low → High)</option>
+              <option value="order_date_desc">Order Date (Newest)</option>
+              <option value="order_date_asc">Order Date (Oldest)</option>
+              <option value="delivery_date_asc">Delivery Date (Soonest)</option>
+              <option value="delivery_date_desc">Delivery Date (Latest)</option>
+              <option value="slot_asc">Slot (A → Z)</option>
+              <option value="slot_desc">Slot (Z → A)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="orders" id="orders"></div>
+    </section>
+  </main>
+
+  <!-- Floating Cart Button -->
+  <button class="cart-fab" id="cartFab" aria-label="Open cart">
+    🛒 <span id="cartCount">0</span>
+  </button>
+
+  <!-- Chat opener in middle -->
+  <button class="chat-open" id="chatOpen" aria-label="Open chat">
+    💬 Chat
+  </button>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="closeCart">✖</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+      <button class="primary" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Chat Modal (placeholder for AI bot) -->
+  <div class="modal" id="chatModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>AI Assistant</h3>
+        <button class="icon-btn" id="closeChat">✖</button>
+      </div>
+      <div class="modal-body">
+        <p>This is a placeholder. Connect your AI bot here.</p>
+        <textarea placeholder="Type here..." disabled></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary" disabled>Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
